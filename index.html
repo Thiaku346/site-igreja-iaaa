@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bem-vindo à I.A.A.A - Igreja do Avivamento Arca da Aliança em Campo Grande, MS. Participe de nossos cultos, conheça nossos projetos e sinta-se em casa.">
+    <title>I.A.A.A - Igreja do Avivamento Arca da Aliança</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/footer.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32x32.png">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+            <a href="index.html" aria-label="Página inicial">
+                <img src="imagens/logo_igreja.png" id="nav_logo" alt="Logo da I.A.A.A – Igreja do Avivamento Arca da Aliança">
+            </a>
+    
+            <ul id="nav_list">
+                <li class="nav-item"><a href="index.html">Início</a></li>
+
+                <li class="nav-item dropdown">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">Sobre Nós <i class="fa-solid fa-caret-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="historia.html">Nossa História</a></li>
+                        <li><a href="confissao_fe.html">Confissão de Fé</a></li>
+                        <li><a href="lideranca.html">Liderança</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                     <a href="#" aria-haspopup="true" aria-expanded="false">Participe <i class="fa-solid fa-caret-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agenda.html">Agenda de Eventos</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="oracao.html">Pedidos de Oração</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item"><a href="mensagens.html">Mensagens</a></li>
+                <li class="nav-item"><a href="primeira_visita.html">Primeira Visita?</a></li>
+                <li class="nav-item"><a href="doacao.html">Contribuição</a></li>
+            </ul>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="mobile_menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+
+        <div id="mobile_menu" class="hidden">
+            <ul id="mobile_nav_list">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="historia.html">Nossa História</a></li>
+                <li><a href="confissao_fe.html">Confissão de Fé</a></li>
+                <li><a href="lideranca.html">Liderança</a></li>
+                <li><a href="agenda.html">Agenda de Eventos</a></li>
+                <li><a href="ministerios.html">Ministérios</a></li>
+                <li><a href="oracao.html">Pedidos de Oração</a></li>
+                <li><a href="mensagens.html">Mensagens</a></li>
+                <li><a href="primeira_visita.html">Primeira Visita?</a></li>
+                <li><a href="doacao.html">Contribuição</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section id="foto_igreja" aria-label="Foto da congregação">
+            <img src="imagens/teste.png" alt="Foto da igreja reunida em um culto">
+        </section>
+
+        <section id="dias_culto">
+            <div class="titulo">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                <h2>Agenda Semanal</h2>
+            </div>
+            <ul>
+                <li>
+                    <h3>Quarta-Feira</h3>
+                    <p>Culto: 19h30min às 21h30min</p>
+                </li>
+                <li>
+                    <h3>Domingo</h3>
+                    <p>Culto da Família: 19h às 21h</p>
+                </li>
+            </ul>
+        </section> 
+
+        <section id="palavra_do_dia">
+            <div class="titulo">
+                <i class="fa-solid fa-book-bible" aria-hidden="true"></i>
+                <h2>Palavra do Dia</h2>
+            </div>
+            <p id="texto-palavra">Carregando...</p>
+        </section>
+
+        <section id="video_igreja">
+            <div class="video-mensagem-container">
+                <video controls>
+                    <source src="videos/video01.mp4" type="video/mp4">
+                    Seu navegador não suporta o elemento de vídeo.
+                </video>
+                <div class="mensagem">
+                    <h1>Seja muito bem-vindo(a) à I.A.A.A – Igreja do Avivamento Arca da Aliança!</h1>
+                    <p>Aqui, somos uma família unida pelo amor de Deus, buscando um avivamento verdadeiro em nossos corações e vidas. Que você sinta a presença do Espírito Santo ao entrar neste lugar e encontre paz, esperança e comunhão.</p>
+                    <p>Sinta-se em casa, porque aqui você é parte da Arca — um lugar de abrigo, proteção e renovo espiritual.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="carrossel">
+            <div class="titulo">
+                <i class="fa-solid fa-thumbtack" aria-hidden="true"></i>
+                <h2>Momentos</h2>
+            </div>
+            <div class="slides">
+                <div class="slide active"><img src="imagens/img01.png" alt="Grupo de jovens reunido na igreja"><div class="descricao">Culto de Jovens</div></div>
+                <div class="slide"><img src="imagens/img02.png" alt="Crianças participando do culto infantil"><div class="descricao">Culto Infantil</div></div>
+                <div class="slide"><img src="imagens/img03.png" alt="Membros da igreja durante culto de campanha"><div class="descricao">Culto Campanha</div></div>
+                <div class="slide"><img src="imagens/img04.jpg" alt="Famílias reunidas no culto da família"><div class="descricao">Culto da Família</div></div>
+                <div class="slide"><img src="imagens/img05.jpg" alt="Celebração da Santa Ceia na igreja"><div class="descricao">Culto de Santa Ceia</div></div>
+            </div>
+            <button id="prev" aria-label="Foto anterior">❮</button>
+            <button id="next" aria-label="Próxima foto">❯</button>
+        </section>
+
+        <div class="area-botao">
+            <a href="https://instagram.com/iaaa_cg" target="_blank" id="mais_fotos">Veja as fotos em nosso Instagram!</a>
+        </div>
+        
+        <section id="projetos">
+            <div class="titulo">
+                <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+                <h2>Trabalhos</h2>
+            </div>
+            <div class="mensagem">
+                <p>Na I.A.A.A, cremos que o amor de Deus é vivido na prática. Realizamos cultos nos lares e desenvolvemos um trabalho social de arrecadação de alimentos para ajudar famílias em necessidade. Juntos, podemos transformar realidades e mostrar que o Evangelho é ação, cuidado e amor.</p>
+            </div>
+            <div id="img_projetos">
+                <img src="imagens/img06.jpeg" alt="Arrecadação de alimentos para projeto social">
+                <img src="imagens/img07.jpeg" alt="Culto realizado em um lar">
+            </div>
+        </section>
+
+        <section id="redes_sociais">
+            <div class="titulo">
+                <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                <h2>Redes Sociais</h2>
+            </div>
+            <div class="mensagem">
+                <p>Quer ficar por dentro de todos os cultos e programações? Siga a I.A.A.A nas redes sociais! Acompanhe nossas lives todas as segundas-feiras, às 20h, pelo Facebook do Pastor da Igreja.</p>
+            </div>
+            <div id="botoes_redes">
+                <a href="https://www.facebook.com/cicero.nascimento.939447" target="_blank" class="btn-social facebook"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                <a href="https://instagram.com/iaaa_cg" target="_blank" class="btn-social instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            </div>
+        </section>
+
+        <section id="endereco">
+            <div class="container-endereco">
+                <a href="https://maps.google.com/?q=Rua+Fanorte,287,Jardim+Tarumã,Campo+Grande,MS" target="_blank" class="endereco-texto">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <h2>Campo Grande - MS</h2>
+                    <p>Rua Fanorte, 287, Jardim Tarumã<br>Cep: 79097-350<br>
+                    Celular: <a href="tel:+556799813133" class="link-celular">(67) 99981-3133</a></p>
+                </a>
+                <div class="endereco-mapa">
+                    <iframe title="Mapa para a Igreja do Avivamento Arca da Aliança" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3735.987823588047!2d-54.690226!3d-20.547539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9486c9d89313b29b%3A0x5a1815e98544c4a6!2sR.%20Fanorte%2C%20287%20-%20Jardim%20Taruma%2C%20Campo%20Grande%20-%20MS%2C%2079097-350!5e0!3m2!1spt-BR!2sbr!4v1670000000000!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <img src="imagens/wave.svg" alt="Elemento decorativo de onda">
+        <div id="footer_items">
+            <span id="copyright">&copy; 2025  Igreja do Avivamento Arca da Aliança (I.A.A.A)</span>
+
+            <span class="developer-credit">
+                Desenvolvido por <a href="https://github.com/Thiaku346" target="_blank">Thiago Santos</a>
+            </span>
+
+            <div class="social-media-buttons">
+                <a href="https://instagram.com/iaaa_cg" target="_blank" aria-label="Visite nosso Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/cicero.nascimento.939447" target="_blank" aria-label="Visite nosso Facebook"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/556799813133" class="whatsapp-button" target="_blank" aria-label="Fale conosco pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="scripts/script.js"></script>
+</body>
+</html>

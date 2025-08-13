@@ -1,0 +1,209 @@
+/*
+======================================================================
+  HEADER.CSS - ESTILOS DO CABEÇALHO E NAVEGAÇÃO
+======================================================================
+  NOTA: Este arquivo contém os estilos para o cabeçalho, incluindo
+  o menu de desktop, menu mobile e dropdowns. Ele depende das
+  variáveis de cor definidas no arquivo principal 'style.css'.
+======================================================================
+*/
+
+/* ========================================
+   1. ESTRUTURA GERAL DO CABEÇALHO
+======================================== */
+header {
+    width: 100%;
+    padding: 20px 8%;
+    background-color: var(--branco);
+    border-bottom: 1px solid var(--bege-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Garante que o header fique sobre o conteúdo */
+}
+
+#navbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#nav_logo {
+    max-width: 150px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+#nav_logo:hover {
+    transform: scale(1.05);
+}
+
+
+/* ========================================
+   2. NAVEGAÇÃO (DESKTOP)
+======================================== */
+#nav_list {
+    display: flex;
+    list-style: none;
+    gap: 48px;
+}
+
+.nav-item a {
+    text-decoration: none;
+    color: var(--marrom-claro);
+    font-weight: 600;
+    transition: color 0.3s ease;
+    padding-bottom: 5px;
+    
+}
+
+.nav-item a:hover {
+    color: var(--verde-oliva);
+}
+
+/* Estilo para a página ativa */
+.nav-item.active > a {
+    color: var(--verde-oliva);
+    border-bottom: 3px solid var(--verde-oliva);
+}
+
+
+/* ========================================
+   3. MENU DROPDOWN (DESKTOP)
+======================================== */
+.nav-item.dropdown {
+    position: relative;
+}
+
+.nav-item.dropdown > a {
+    cursor: pointer; /* Indica que o item é clicável */
+    display: flex;
+    align-items: center;
+}
+
+.nav-item.dropdown > a > i {
+    font-size: 0.8em;
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-menu {
+    display: none; /* Oculto por padrão */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--branco);
+    list-style: none;
+    padding: 10px 0;
+    margin-top: 15px; /* Espaço entre o item do menu e o dropdown */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    min-width: 220px;
+    /* CORREÇÃO APLICADA AQUI */
+    z-index: 1100; /* Garante que o dropdown fique sobre todos os outros elementos */
+}
+
+/* O JavaScript adicionará a classe 'active' para exibir o dropdown */
+.nav-item.dropdown.active .dropdown-menu {
+    display: block;
+}
+
+.nav-item.dropdown.active > a > i {
+    transform: rotate(180deg); /* Gira a seta quando o menu está aberto */
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--marrom-claro);
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-menu li a:hover {
+    background-color: var(--bege-claro);
+    color: var(--verde-oliva);
+}
+
+
+/* ========================================
+   4. BOTÃO E MENU MOBILE
+======================================== */
+#mobile_btn {
+    display: none; /* Oculto em telas de desktop */
+    color: var(--marrom-claro);
+    background-color: transparent;
+    border: none;
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+
+#mobile_menu {
+    display: none; /* Oculto por padrão */
+    width: 100%;
+    background-color: var(--branco);
+    flex-basis: 100%; /* Garante que o menu ocupe toda a largura */
+    padding: 20px 0;
+    margin-top: 20px;
+}
+
+#mobile_menu.active {
+    display: block; /* Exibido quando ativo */
+}
+
+#mobile_nav_list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+#mobile_nav_list  a {
+    text-decoration: none; /* Remove o sublinhado */
+    font-size: 1.1rem;     /* Tamanho da fonte */
+    font-weight: 600;      /* Espessura da fonte */
+    color: var(--marrom-claro); /* Cor padrão do link */
+    padding: 8px 15px;     /* Espaçamento para facilitar o clique */
+    border-radius: 5px;    /* Bordas arredondadas */
+    transition: color 0.3s, background-color 0.3s;
+}
+
+#mobile_nav_list a:hover {
+    color: var(--verde-oliva);
+    background-color: var(--bege-claro);
+}
+
+/* Regra para o item ativo no menu mobile */
+#mobile_nav_list > a {
+    color: var(--verde-oliva);
+    border-bottom: 2px solid var(--verde-oliva);
+    background-color: transparent;
+}
+/* ========================================
+   5. RESPONSIVIDADE
+======================================== */
+
+/* Breakpoint para alternar para o layout mobile */
+@media screen and (max-width: 800px) {
+    #nav_list {
+        display: none; /* Oculta o menu de desktop */
+    }
+
+    #mobile_btn {
+        display: block; /* Exibe o botão do menu mobile */
+    }
+}
+
+/* Ajustes finos para telas muito pequenas */
+@media screen and (max-width: 480px) {
+    header {
+        padding: 15px 5%; /* Reduz o padding do header */
+    }
+
+    #nav_logo {
+        max-width: 120px; /* Reduz o tamanho da logo */
+    }
+}

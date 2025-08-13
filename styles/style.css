@@ -1,0 +1,609 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ========================================
+   1. VARIÁVEIS E ESTILOS GERAIS
+======================================== */
+
+:root {
+    --bege-claro: #f5f0e6;
+    --marrom-claro: #a9746e;
+    --verde-oliva: #76856e;
+    --verde-oliva-escuro: #5f6b58;
+    --branco: #ffffff;
+    --fundo-titulo: #ffe8b4;
+    --sombra: rgba(169, 116, 110, 0.2);
+    --sombra-hover: rgba(169, 116, 110, 0.4);
+}
+
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bege-claro);
+    color: var(--marrom-claro);
+}
+
+/* ========================================
+   2. COMPONENTES COMPARTILHADOS
+======================================== */
+
+/* --- Título Padrão das Seções --- */
+.titulo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    background-color: var(--fundo-titulo);
+    border-radius: 5px;
+    padding: 5px 15px;
+}
+
+/* --- Ícones dos Títulos --- */
+.titulo > i {
+    font-size: 40px;
+    color: var(--verde-oliva);
+}
+
+/* --- Botões Sociais (no corpo da página) --- */
+#botoes_redes {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-social {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: white;
+    transition: background-color 0.3s ease, filter 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-social.facebook { background-color: #3b5998; }
+.btn-social.facebook:hover { background-color: #2d4373; }
+.btn-social.instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.btn-social.instagram:hover { filter: brightness(0.9); }
+
+/* --- Botão Flutuante do WhatsApp --- */
+.whatsapp-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    transform: scale(1.1);
+}
+
+/* ========================================
+   3. SEÇÕES DA PÁGINA INICIAL (INDEX.HTML)
+======================================== */
+
+/* --- Estilo Base para Seções --- */
+#dias_culto,
+#redes_sociais,
+#palavra_do_dia,
+#projetos,
+#endereco,
+#carrossel-section {
+    text-align: center;
+    margin: 80px 0;
+    padding: 0 28px;
+}
+
+#foto_igreja img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- Agenda Semanal --- */
+#dias_culto ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#dias_culto li {
+    background-color: var(--branco);
+    padding: 20px;
+    border-radius: 10px;
+    width: 280px;
+    box-shadow: 0 4px 8px var(--sombra);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#dias_culto li:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px var(--sombra-hover);
+}
+
+/* --- Vídeo e Mensagem de Boas-vindas --- */
+#video_igreja {
+    padding: 28px 8%;
+    background-color: var(--branco);
+    margin: 80px 0;
+}
+
+.video-mensagem-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: var(--bege-claro);
+    border-radius: 50% 20% / 10% 40%;
+    padding: 20px;
+}
+
+.video-mensagem-container video {
+    max-width: 250px;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px var(--sombra);
+    flex-shrink: 0;
+}
+
+.mensagem {
+    flex: 1;
+    text-align: left;
+}
+
+/* --- Palavra do Dia --- */
+#texto-palavra {
+    background-color: var(--branco);
+    padding: 20px 25px;
+    font-style: italic;
+    font-size: 1rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    max-width: 800px;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+/* --- Carrossel de Imagens --- */
+#carrossel {
+    position: relative;
+    max-width: 700px;
+    margin: 40px auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+    display: none;
+}
+.slide.active { display: block; }
+.slide img { width: 100%; display: block; }
+
+.descricao {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+#prev, #next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.3);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    user-select: none;
+    transition: background-color 0.3s;
+    width: 45px;
+    height: 45px;
+}
+#prev:hover, #next:hover { background-color: rgba(0,0,0,0.6); }
+#prev { left: 15px; }
+#next { right: 15px; }
+
+/* --- Botão "Mais Fotos" --- */
+.area-botao {
+    text-align: center;
+    margin: 40px 0;
+}
+
+#mais_fotos {
+    text-decoration: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    background-color: var(--verde-oliva);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+#mais_fotos:hover { background-color: var(--verde-oliva-escuro); }
+
+/* --- Seção de Projetos --- */
+#img_projetos {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+#img_projetos img {
+    max-width: 25%;
+    height: auto;
+    flex: 1 1 300px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#img_projetos img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px var(--sombra-hover);
+}
+
+/* --- Seção de Endereço --- */
+#endereco {
+    background-color: var(--branco);
+    width: 90%;
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.container-endereco {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.endereco-texto {
+    flex: 1;
+    min-width: 280px;
+    text-decoration: none;
+    color: var(--marrom-claro);
+    text-align: left;
+}
+
+.endereco-texto a.link-celular {
+    color: var(--verde-oliva);
+    text-decoration: none;
+    font-weight: 600;
+}
+.endereco-texto a.link-celular:hover { text-decoration: underline; }
+
+.endereco-mapa {
+    flex: 1;
+    min-width: 280px;
+}
+
+.endereco-mapa iframe {
+    border-radius: 8px;
+    width: 100%;
+    height: 250px;
+    border: 1px solid #ddd;
+}
+
+/* ========================================
+   4. ESTILOS DAS PÁGINAS INTERNAS
+======================================== */
+
+/* --- Cabeçalho Padrão --- */
+.page-header {
+   
+    background-color: var(--fundo-titulo);
+    color: var(--marrom-claro);
+    text-align: center;
+    padding: 50px 20px;
+    z-index: 1;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+}
+
+/* --- Conteúdo Padrão --- */
+.page-content {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.content-block {
+    margin-bottom: 40px;
+}
+.content-block h3 {
+    color: var(--verde-oliva);
+    border-bottom: 2px solid var(--fundo-titulo);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* --- Página: Liderança --- */
+.leader-profile {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: center;
+}
+.leader-profile img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.leader-info {
+    flex: 1;
+    min-width: 300px;
+}
+.section-divider {
+    border: 0;
+    height: 1px;
+    background-color: #ddd;
+    margin: 50px 0;
+}
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+.team-member img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* --- Página: Ministérios --- */
+.ministry-card {
+    background-color: var(--branco);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 25px;
+    border-left: 5px solid var(--verde-oliva);
+}
+.ministry-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* --- Página: Agenda --- */
+.event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.event-item {
+    display: flex;
+    gap: 25px;
+    background: var(--branco);
+    padding: 25px;
+    border-radius: 8px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.event-date {
+    background: var(--verde-oliva-escuro);
+    color: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    min-width: 80px;
+}
+.event-date .month { display: block; font-weight: 600; }
+.event-date .day { display: block; font-size: 2.2rem; font-weight: 700; }
+.event-details p { margin: 8px 0; }
+.event-details h3 { margin-top: 0; }
+
+/* --- Página: Primeira Visita (FAQ) --- */
+.faq-item { margin-bottom: 30px; }
+.faq h3 {
+    color: var(--verde-oliva);
+    margin-bottom: 10px;
+}
+
+/* --- Página: Formulário (Oração, Contato) --- */
+.form-container {
+    background: var(--branco);
+    padding: 40px;
+    border-radius: 8px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.form-group { margin-bottom: 20px; }
+.form-group-checkbox { display: flex; align-items: center; gap: 10px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--verde-oliva);
+    box-shadow: 0 0 5px var(--sombra);
+}
+.submit-btn {
+    background-color: var(--verde-oliva);
+    color: var(--branco);
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.submit-btn:hover { background-color: var(--verde-oliva-escuro); }
+
+/* --- Página: Doação --- */
+#info-pix, #info-banco {
+    background-color: var(--branco);
+    padding: 30px;
+    border-radius: 10px;
+    margin: 40px auto;
+    max-width: 500px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.pix-key-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+.pix-key {
+    font-weight: 600;
+    color: #333;
+    background: #f4f4f4;
+    padding: 10px 15px;
+    border-radius: 5px;
+    word-break: break-all;
+}
+.copy-btn {
+    background: var(--verde-oliva);
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* ========================================
+   5. MEDIA QUERIES (RESPONSIVIDADE)
+======================================== */
+
+@media (max-width: 900px) {
+    /* Ajustes para tablets */
+    .page-header h1 {
+        font-size: 2.2rem;
+    }
+    .page-content {
+        margin: 40px auto;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Ajustes para tablets menores e celulares grandes */
+    .video-mensagem-container {
+        flex-direction: column;
+        border-radius: 20px; /* Simplifica a borda em telas menores */
+    }
+
+    .mensagem {
+        text-align: center;
+    }
+
+    .leader-profile {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .event-item {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .event-date {
+        margin-bottom: 15px;
+    }
+
+    #dias_culto, #redes_sociais, #projetos, #endereco, #carrossel-section {
+        margin: 60px 0;
+    }
+
+    #endereco {
+        width: auto; /* Permite que a largura se ajuste ao contêiner pai */
+        margin-left: 20px;  /* Adiciona margem para não colar na lateral */
+        margin-right: 20px; /* Adiciona margem para não colar na lateral */
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ajustes para celulares */
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    #dias_culto, #redes_sociais, #projetos, #endereco, #carrossel-section {
+        margin: 40px 0;
+        padding: 0 15px;
+    }
+    
+    .form-container {
+        padding: 20px;
+    }
+    
+    .whatsapp-button {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+/* --- Estilos para o Crédito do Desenvolvedor --- */
+.developer-credit {
+    display: block;      /* Faz com que o crédito vá para a linha de baixo */
+    margin-top: 5px;     /* Adiciona um pequeno espaço acima */
+    font-size: 0.8rem;   /* Deixa a fonte bem pequena */
+    opacity: 0.7;        /* Deixa o texto um pouco mais transparente e discreto */
+}
+
+.developer-credit a {
+    color: inherit;      /* Faz o link ter a mesma cor do texto (branco) */
+    text-decoration: underline; /* Mantém o sublinhado para indicar que é um link */
+}
+
+.developer-credit a:hover {
+    opacity: 1; /* Deixa o link totalmente visível ao passar o mouse */
+}

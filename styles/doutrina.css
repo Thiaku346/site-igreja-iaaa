@@ -1,0 +1,87 @@
+/*
+======================================================================
+  DOUTRINA.CSS - ESTILOS DA PÁGINA CONFISSÃO DE FÉ
+======================================================================
+  NOTA: Este arquivo contém estilos específicos para a seção #doutrina
+  na página "Confissão de Fé". Ele depende das variáveis de cor
+  definidas no arquivo principal 'style.css'.
+======================================================================
+*/
+
+/* ========================================
+   1. TIPOGRAFIA DA SEÇÃO
+======================================== */
+
+/* --- Título Principal da Seção (Introdução) --- */
+#doutrina h3 {
+  font-size: 1.8rem;
+  color: var(--verde-oliva);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* --- Títulos dos Tópicos (Trindade, Salvação) --- */
+#doutrina h4 {
+  font-size: 1.5rem;
+  color: var(--verde-oliva-escuro);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--fundo-titulo);
+  padding-bottom: 0.5rem;
+}
+
+/* --- Subtítulos (Graça de Deus, Livre-Arbítrio) --- */
+#doutrina h5 {
+  font-size: 1.25rem;
+  color: var(--verde-oliva);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+/* --- Parágrafos e Listas --- */
+#doutrina p, #doutrina ul {
+  font-size: 1rem;
+  line-height: 1.7; /* Aumenta o espaçamento para melhor legibilidade */
+  margin-bottom: 1rem;
+  text-align: justify;
+}
+
+#doutrina ul {
+    list-style-position: inside;
+    padding-left: 10px;
+}
+
+#doutrina li {
+    margin-bottom: 0.5rem;
+}
+
+#doutrina strong {
+  color: var(--verde-oliva-escuro);
+  font-weight: 600;
+}
+
+
+/* ========================================
+   2. RESPONSIVIDADE
+======================================== */
+@media (max-width: 600px) {
+  /* Ajusta o tamanho das fontes para melhor leitura em telas pequenas */
+  #doutrina h3 {
+    font-size: 1.5rem;
+  }
+
+  #doutrina h4 {
+    font-size: 1.25rem;
+  }
+
+  #doutrina h5 {
+    font-size: 1.1rem;
+  }
+
+  #doutrina p, #doutrina ul {
+    font-size: 0.95rem;
+    text-align: left; /* Justificado pode criar rios de espaço em telas pequenas */
+  }
+}

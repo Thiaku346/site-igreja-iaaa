@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tem um pedido de oração? Envie seu pedido para nossa equipe pastoral. Cremos no poder da oração e queremos interceder por você e por sua causa.">
+    <title>Pedidos de Oração - I.A.A.A</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/footer.css">
+    <link rel="stylesheet" href="styles/pagina_interna.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="imagens/favicon-32x32.png">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+            <a href="index.html" aria-label="Página inicial">
+                <img src="imagens/logo_igreja.png" id="nav_logo" alt="Logo da I.A.A.A – Igreja do Avivamento Arca da Aliança">
+            </a>
+            
+            <ul id="nav_list">
+                <li class="nav-item"><a href="index.html">Início</a></li>
+
+                <li class="nav-item dropdown">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">Sobre Nós <i class="fa-solid fa-caret-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="historia.html">Nossa História</a></li>
+                        <li><a href="confissao_fe.html">Confissão de Fé</a></li>
+                        <li><a href="lideranca.html">Liderança</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a href="#" aria-haspopup="true" aria-expanded="false">Participe <i class="fa-solid fa-caret-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="agenda.html">Agenda de Eventos</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="oracao.html">Pedidos de Oração</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item"><a href="mensagens.html">Mensagens</a></li>
+                <li class="nav-item"><a href="primeira_visita.html">Primeira Visita?</a></li>
+                <li class="nav-item"><a href="doacao.html">Contribuição</a></li>
+            </ul>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="mobile_menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+
+        <div id="mobile_menu" class="hidden">
+            <ul id="mobile_nav_list">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="historia.html">Nossa História</a></li>
+                <li><a href="confissao_fe.html">Confissão de Fé</a></li>
+                <li><a href="lideranca.html">Liderança</a></li>
+                <li><a href="agenda.html">Agenda de Eventos</a></li>
+                <li><a href="ministerios.html">Ministérios</a></li>
+                <li><a href="oracao.html">Pedidos de Oração</a></li>
+                <li><a href="mensagens.html">Mensagens</a></li>
+                <li><a href="primeira_visita.html">Primeira Visita?</a></li>
+                <li><a href="doacao.html">Contribuição</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <header class="page-header">
+            <h1>Pedidos de Oração</h1>
+        </header>
+
+        <section class="page-content" aria-labelledby="page-header">
+            <article class="form-container">
+                <p>Nós cremos no poder da oração e ficaremos honrados em interceder por você. Por favor, compartilhe seu pedido conosco. Nossa equipe pastoral e de intercessão irá orar por sua causa.</p>
+                
+                <form action="[COLOQUE AQUI A URL PARA PROCESSAR O FORMULÁRIO]" method="POST">
+                    <div class="form-group">
+                        <label for="name">Seu Nome (opcional)</label>
+                        <input type="text" id="name" name="name" autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="prayer_request">Seu Pedido de Oração</label>
+                        <textarea id="prayer_request" name="prayer_request" rows="8" required></textarea>
+                    </div>
+                    <div class="form-group-checkbox">
+                        <input type="checkbox" id="is_private" name="is_private" value="true">
+                        <label for="is_private">Marque esta caixa se o pedido for confidencial (apenas para a equipe pastoral).</label>
+                    </div>
+                    <button type="submit" class="submit-btn">Enviar Pedido</button>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <img src="imagens/wave.svg" alt="Elemento decorativo de onda">
+        <div id="footer_items">
+            <span id="copyright">&copy; 2025 Thiago Santos</span>
+            <div class="social-media-buttons">
+                <a href="https://instagram.com/iaaa_cg" target="_blank" aria-label="Visite nosso Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/cicero.nascimento.939447" target="_blank" aria-label="Visite nosso Facebook"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/556799813133" class="whatsapp-button" target="_blank" aria-label="Fale conosco pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    
+    <script src="scripts/script.js"></script>
+</body>
+</html>
